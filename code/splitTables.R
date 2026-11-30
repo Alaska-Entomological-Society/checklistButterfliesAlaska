@@ -83,7 +83,6 @@ vn <- merge(x = vn1, y = vn[,which(!names(vn) %in% "vernacularName")], all.x = T
 tx$rightsHolder <- "Alaska Entomological Society"
 tx$license <- "http://creativecommons.org/publicdomain/zero/1.0/legalcode"
 tx$references <- "https://www.akentsoc.org/doc/AK_Butterfly_Guide_2026_revision.pdf"
-tx$parentNameUsageID <- ""
 tx$nomenclaturalCode <- "ICZN"
 
 # Write out.
