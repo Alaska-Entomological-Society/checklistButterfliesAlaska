@@ -29,7 +29,6 @@ cl$scientificName <- paste(cl$scientificName, cl$scientificNameAuthorship,
  sep = " ")
 cl$scientificName <- trimws(cl$scientificName)
 
-
 # Select columns for each table.
 colsd <- c("taxonID",
  "scientificName", # Included for ease of maintenance.
@@ -51,16 +50,17 @@ coltx <- c("taxonID",
  "identificationQualifier",
  "scientificNameAuthorship",
  "kingdom",
- "phylum",
- "class",
- "order",
- "family",
- "genus",
+ #"phylum",
+ #"class",
+ #"order",
+ #"family",
+ #"genus",
  "taxonRank",
  "taxonomicStatus") 
 
 # Select only species records.
-slsp <- cl$taxonRank %in% c("species", "species complex")
+# Later modifiied to include all records.
+slsp <- !is.na(cl$taxonRank) # cl$taxonRank %in% c("species", "species complex")
 
 # Split tables.
 sd <- cl[slsp, colsd]
@@ -84,6 +84,7 @@ tx$rightsHolder <- "Alaska Entomological Society"
 tx$license <- "http://creativecommons.org/publicdomain/zero/1.0/legalcode"
 tx$references <- "https://www.akentsoc.org/doc/AK_Butterfly_Guide_2026_revision.pdf"
 tx$parentNameUsageID <- ""
+tx$nomenclaturalCode <- "ICZN"
 
 # Write out.
 write.csv.xl(tx, "../archive/taxon.csv")
