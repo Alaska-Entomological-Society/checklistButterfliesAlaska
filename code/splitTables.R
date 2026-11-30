@@ -21,12 +21,14 @@ close.connection(con)
 }
 
 # Load checklist data.
-cl <- read.csv("../archive/checklist.csv", stringsAsFactors = FALSE)
+cl <- read.csv("../archive/checklist.csv", stringsAsFactors = FALSE, fileEncoding = "UTF-8")
 
 # Update some name fields.
 cl$canonicalName <- cl$scientificName
 cl$scientificName <- paste(cl$scientificName, cl$scientificNameAuthorship, 
  sep = " ")
+cl$scientificName <- trimws(cl$scientificName)
+
 
 # Select columns for each table.
 colsd <- c("taxonID",
